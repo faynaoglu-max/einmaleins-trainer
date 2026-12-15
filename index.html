@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<meta name="theme-color" content="#2563eb">
+
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+
+<title>1×1 Abenteuer</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    background: #eef5ff;
+    font-family: Arial, sans-serif;
+    color: #172554;
+}
+
+.container {
+    max-width: 500px;
+    margin: auto;
+}
+
+h1 {
+    text-align: center;
+    font-size: 30px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #64748b;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    margin-top: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+select {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid #cbd5e1;
+    font-size: 16px;
+    margin-bottom: 15px;
+    background: white;
+}
+
+.question {
+    font-size: 48px;
+    text-align: center;
+    font-weight: bold;
+    margin: 30px 0;
+}
+
+.answers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+button {
+    padding: 16px;
+    font-size: 20px;
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    touch-action: manipulation;
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 2px;
+}
+
+.answer {
+    background: #dbeafe;
+    color: #1e40af;
+    min-height: 75px;
+}
+
+.answer:disabled {
+    opacity: 1;
+}
+
+.correct {
+    background: #86efac !important;
+    color: #14532d !important;
+}
+
+.wrong {
+    background: #fca5a5 !important;
+    color: #7f1d1d !important;
+}
+
+.primary {
+    background: #2563eb;
+    color: white;
+    width: 100%;
+    margin-top: 15px;
+}
+
+.secondary {
+    background: #cbd5e1;
+    color: #172554;
+    width: 100%;
+    margin-top: 15px;
+}
+
+input {
+    width: 100%;
+    padding: 16px;
+    font-size: 30px;
+    text-align: center;
+    border-radius: 12px;
+    border: 2px solid #cbd5e1;
+}
+
+.feedback {
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+    min-height: 50px;
+    margin-top: 20px;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+    gap: 8px;
+}
+
+.stat-number {
+    font-size: 26px;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+.progress {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+.hidden {
+    display: none !important;
+}
+
+#summary {
+    text-align: center;
+}
+
+@media (max-width: 360px) {
+    body {
+        padding: 12px;
+    }
+
+    .question {
+        font-size: 40px;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    body {
+        background: #0f172a;
+        color: #f8fafc;
+    }
+
+    .card {
+        background: #1e293b;
+    }
+
+    .subtitle {
+        color: #cbd5e1;
+    }
+
+    select,
+    input {
+        background: #334155;
+        color: white;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+<h1>🎯 1×1 Abenteuer</h1>
+
+<p class="subtitle">
+    Trainiere das kleine Einmaleins!
+</p>
+
+<section class="card">
+
+    <label for="row">Einmaleins-Reihe</label>
+
+    <select id="row">
+
+        <option value="all">Alle Reihen</option>
+        <option value="weak">Meine Fehler üben</option>
+
+        <option value="1">1er-Reihe</option>
+        <option value="2">2er-Reihe</option>
+        <option value="3">3er-Reihe</option>
+        <option value="4">4er-Reihe</option>
+        <option value="5">5er-Reihe</option>
+        <option value="6">6er-Reihe</option>
+        <option value="7">7er-Reihe</option>
+        <option value="8">8er-Reihe</option>
+        <option value="9">9er-Reihe</option>
+        <option value="10">10er-Reihe</option>
+
+    </select>
+
+    <label for="difficulty">Schwierigkeit</label>
+
+    <select id="difficulty">
+
+        <option value="easy">
+            🟢 Leicht – 4 Antworten
+        </option>
+
+        <option value="hard">
+            🔴 Schwer – Selbst eingeben
+        </option>
+
+    </select>
+
+</section>
+
+<section class="card">
+
+    <div class="progress">
+
+        <span id="progress"></span>
+
+        <span id="streak"></span>
+
+    </div>
+
+    <div id="question" class="question" aria-live="polite"></div>
+
+    <div id="answers" class="answers"></div>
+
+    <form id="inputArea" class="hidden">
+
+        <label for="answerInput">
+            Dein Ergebnis:
+        </label>
+
+        <input
+            id="answerInput"
+            type="number"
+            inputmode="numeric"
+            min="0"
+            max="100"
+            step="1"
+            required
+            autocomplete="off"
+            placeholder="?"
+        >
+
+        <button type="submit" class="primary">
+            Antwort prüfen ✓
+        </button>
+
+    </form>
+
+    <div id="feedback" class="feedback" aria-live="polite"></div>
+
+    <button
+        id="nextButton"
+        class="primary hidden"
+        type="button"
+    >
+        Nächste Aufgabe →
+    </button>
+
+    <div id="summary" class="hidden">
+
+        <h2>🎉 Runde geschafft!</h2>
+
+        <p id="summaryText"></p>
+
+        <button
+            id="restartButton"
+            class="primary"
+            type="button"
+        >
+            Neue Runde starten
+        </button>
+
+    </div>
+
+</section>
+
+<section class="card">
+
+    <div class="stats">
+
+        <div>
+            <div id="correctCount" class="stat-number">0</div>
+            <small>Richtig</small>
+        </div>
+
+        <div>
+            <div id="totalCount" class="stat-number">0</div>
+            <small>Versuche</small>
+        </div>
+
+        <div>
+            <div id="percentage" class="stat-number">0%</div>
+            <small>Trefferquote</small>
+        </div>
+
+    </div>
+
+</section>
+
+<button
+    id="resetButton"
+    class="secondary"
+    type="button"
+>
+    Statistik zurücksetzen
+</button>
+
+<button
+    id="installButton"
+    class="secondary hidden"
+    type="button"
+>
+    📲 App installieren
+</button>
+
+</main>
+
+<script>
+
+const STORAGE_KEY = "einmaleins_trainer_v1";
+
+const $ = id => document.getElementById(id);
+
+let savedData;
+
+try {
+    savedData = JSON.parse(
+        localStorage.getItem(STORAGE_KEY)
+    );
+} catch {
+    savedData = null;
+}
+
+if (
+    !savedData ||
+    !Number.isFinite(savedData.total) ||
+    !Number.isFinite(savedData.correct) ||
+    !Array.isArray(savedData.wrong)
+) {
+    savedData = {
+        correct: 0,
+        total: 0,
+        wrong: []
+    };
+}
+
+let tasks = [];
+let currentIndex = 0;
+let roundScore = 0;
+let streak = 0;
+let answered = false;
+
+function saveData() {
+
+    try {
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(savedData)
+        );
+    } catch {
+        // Die App bleibt auch ohne lokalen Speicher nutzbar.
+    }
+
+}
+
+function updateStatistics() {
+
+    $("correctCount").textContent =
+        savedData.correct;
+
+    $("totalCount").textContent =
+        savedData.total;
+
+    const percentage = savedData.total > 0
+        ? Math.round(
+            savedData.correct / savedData.total * 100
+          )
+        : 0;
+
+    $("percentage").textContent =
+        percentage + "%";
+
+}
+
+function shuffle(array) {
+
+    for (let i = array.length - 1; i > 0; i--) {
+
+        const j = Math.floor(
+            Math.random() * (i + 1)
+        );
+
+        [array[i], array[j]] =
+            [array[j], array[i]];
+
+    }
+
+    return array;
+
+}
+
+function startGame() {
+
+    const selectedRow = $("row").value;
+
+    let pool = [];
+
+    if (selectedRow === "weak") {
+
+        pool = savedData.wrong.filter(task =>
+            Number.isInteger(task.a) &&
+            Number.isInteger(task.b) &&
+            task.a >= 1 &&
+            task.a <= 10 &&
+            task.b >= 1 &&
+            task.b <= 10
+        );
+
+        if (pool.length === 0) {
+
+            alert(
+                "Noch keine Fehler gespeichert. " +
+                "Wir üben zunächst alle Reihen."
+            );
+
+            $("row").value = "all";
+
+        }
+
+    }
+
+    if ($("row").value !== "weak") {
+
+        for (let a = 1; a <= 10; a++) {
+
+            for (let b = 1; b <= 10; b++) {
+
+                if (
+                    $("row").value === "all" ||
+                    a === Number($("row").value)
+                ) {
+
+                    pool.push({ a, b });
+
+                }
+
+            }
+
+        }
+
+    }
+
+    shuffle(pool);
+
+    tasks = Array.from(
+        { length: 10 },
+        (_, i) => pool[i % pool.length]
+    );
+
+    currentIndex = 0;
+    roundScore = 0;
+    streak = 0;
+
+    $("summary").classList.add("hidden");
+
+    showQuestion();
+
+}
+
+function generateAnswers(correctAnswer) {
+
+    const answers = new Set([correctAnswer]);
+
+    const candidates = [];
+
+    for (let a = 1; a <= 10; a++) {
+
+        for (let b = 1; b <= 10; b++) {
+
+            const result = a * b;
+
+            if (result !== correctAnswer) {
+                candidates.push(result);
+            }
+
+        }
+
+    }
+
+    const nearby = [...new Set(candidates)]
+        .sort(
+            (a, b) =>
+                Math.abs(a - correctAnswer) -
+                Math.abs(b - correctAnswer)
+        )
+        .slice(0, 20);
+
+    while (answers.size < 4 && nearby.length > 0) {
+
+        const index = Math.floor(
+            Math.random() * nearby.length
+        );
+
+        answers.add(
+            nearby.splice(index, 1)[0]
+        );
+
+    }
+
+    return shuffle([...answers]);
+
+}
+
+function showQuestion() {
+
+    answered = false;
+
+    const task = tasks[currentIndex];
+
+    const correctAnswer = task.a * task.b;
+
+    $("progress").textContent =
+        `Aufgabe ${currentIndex + 1}/10`;
+
+    $("streak").textContent =
+        `🔥 Serie: ${streak}`;
+
+    $("question").textContent =
+        `${task.a} × ${task.b} = ?`;
+
+    $("feedback").textContent = "";
+
+    $("nextButton").classList.add("hidden");
+
+    $("answers").replaceChildren();
+
+    $("inputArea").classList.add("hidden");
+
+    if ($("difficulty").value === "easy") {
+
+        const answers =
+            generateAnswers(correctAnswer);
+
+        answers.forEach(number => {
+
+            const button =
+                document.createElement("button");
+
+            button.type = "button";
+            button.className = "answer";
+            button.textContent = number;
+
+            button.addEventListener(
+                "click",
+                () => checkAnswer(number, button)
+            );
+
+            $("answers").appendChild(button);
+
+        });
+
+    } else {
+
+        $("inputArea").classList.remove("hidden");
+
+        $("answerInput").value = "";
+        $("answerInput").disabled = false;
+
+        $("inputArea")
+            .querySelector("button")
+            .disabled = false;
+
+    }
+
+}
+
+function checkAnswer(value, selectedButton = null) {
+
+    if (answered) return;
+
+    answered = true;
+
+    const task = tasks[currentIndex];
+
+    const correctAnswer = task.a * task.b;
+
+    const isCorrect = value === correctAnswer;
+
+    savedData.total++;
+
+    if (isCorrect) {
+
+        savedData.correct++;
+
+        roundScore++;
+
+        streak++;
+
+        $("feedback").textContent =
+            "✅ Super! Richtig gerechnet!";
+
+        savedData.wrong = savedData.wrong.filter(
+            item =>
+                item.a !== task.a ||
+                item.b !== task.b
+        );
+
+    } else {
+
+        streak = 0;
+
+        $("feedback").textContent =
+            `💡 Nicht ganz! ` +
+            `${task.a} × ${task.b} = ${correctAnswer}`;
+
+        const alreadyStored =
+            savedData.wrong.some(
+                item =>
+                    item.a === task.a &&
+                    item.b === task.b
+            );
+
+        if (!alreadyStored) {
+
+            savedData.wrong.push({
+                a: task.a,
+                b: task.b
+            });
+
+        }
+
+    }
+
+    document
+        .querySelectorAll("#answers button")
+        .forEach(button => {
+
+            button.disabled = true;
+
+            if (
+                Number(button.textContent) ===
+                correctAnswer
+            ) {
+                button.classList.add("correct");
+            }
+
+        });
+
+    if (selectedButton && !isCorrect) {
+
+        selectedButton.classList.add("wrong");
+
+    }
+
+    $("answerInput").disabled = true;
+
+    $("inputArea")
+        .querySelector("button")
+        .disabled = true;
+
+    $("streak").textContent =
+        `🔥 Serie: ${streak}`;
+
+    $("nextButton").textContent =
+        currentIndex === 9
+            ? "Ergebnis ansehen →"
+            : "Nächste Aufgabe →";
+
+    $("nextButton").classList.remove("hidden");
+
+    saveData();
+
+    updateStatistics();
+
+}
+
+$("inputArea").addEventListener(
+    "submit",
+    event => {
+
+        event.preventDefault();
+
+        if (answered) return;
+
+        const rawValue =
+            $("answerInput").value.trim();
+
+        const value = Number(rawValue);
+
+        if (
+            rawValue === "" ||
+            !Number.isInteger(value) ||
+            value < 0 ||
+            value > 100
+        ) {
+
+            $("feedback").textContent =
+                "Bitte eine ganze Zahl zwischen " +
+                "0 und 100 eingeben.";
+
+            return;
+
+        }
+
+        checkAnswer(value);
+
+    }
+);
+
+$("nextButton").addEventListener(
+    "click",
+    () => {
+
+        if (!answered) return;
+
+        currentIndex++;
+
+        if (currentIndex >= 10) {
+
+            finishGame();
+
+        } else {
+
+            showQuestion();
+
+        }
+
+    }
+);
+
+function finishGame() {
+
+    $("question").textContent =
+        `${roundScore}/10`;
+
+    $("progress").textContent =
+        "Geschafft!";
+
+    $("answers").replaceChildren();
+
+    $("inputArea").classList.add("hidden");
+
+    $("nextButton").classList.add("hidden");
+
+    $("feedback").textContent = "";
+
+    if (roundScore === 10) {
+
+        $("summaryText").textContent =
+            "🏆 Perfekt! Alle Aufgaben richtig!";
+
+    } else {
+
+        $("summaryText").textContent =
+            `Du hast ${roundScore} von 10 ` +
+            `Aufgaben richtig beantwortet. ` +
+            `Weiter so!`;
+
+    }
+
+    $("summary").classList.remove("hidden");
+
+}
+
+$("restartButton").addEventListener(
+    "click",
+    startGame
+);
+
+$("row").addEventListener(
+    "change",
+    startGame
+);
+
+$("difficulty").addEventListener(
+    "change",
+    startGame
+);
+
+$("resetButton").addEventListener(
+    "click",
+    () => {
+
+        const confirmed = confirm(
+            "Möchtest du die gesamte Statistik " +
+            "und alle gespeicherten Fehler löschen?"
+        );
+
+        if (!confirmed) return;
+
+        savedData = {
+            correct: 0,
+            total: 0,
+            wrong: []
+        };
+
+        saveData();
+
+        updateStatistics();
+
+        startGame();
+
+    }
+);
+
+// PWA-Installation
+
+let deferredInstallPrompt = null;
+
+window.addEventListener(
+    "beforeinstallprompt",
+    event => {
+
+        event.preventDefault();
+
+        deferredInstallPrompt = event;
+
+        $("installButton")
+            .classList.remove("hidden");
+
+    }
+);
+
+$("installButton").addEventListener(
+    "click",
+    async () => {
+
+        if (!deferredInstallPrompt) return;
+
+        deferredInstallPrompt.prompt();
+
+        await deferredInstallPrompt.userChoice;
+
+        deferredInstallPrompt = null;
+
+        $("installButton")
+            .classList.add("hidden");
+
+    }
+);
+
+// Service Worker
+
+if (
+    "serviceWorker" in navigator &&
+    (
+        location.protocol === "https:" ||
+        location.hostname === "localhost"
+    )
+) {
+
+    window.addEventListener(
+        "load",
+        () => {
+
+            navigator.serviceWorker
+                .register("./sw.js")
+                .catch(error => {
+                    console.warn(
+                        "Service Worker:",
+                        error
+                    );
+                });
+
+        }
+    );
+
+}
+
+updateStatistics();
+
+startGame();
+
+</script>
+
+</body>
+</html>
