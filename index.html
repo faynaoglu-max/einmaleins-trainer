@@ -3,229 +3,357 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover">
-
+ content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2563eb">
-
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="1×1 Trainer">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 
 <title>1×1 Abenteuer</title>
 
 <style>
+:root {
+  --blue: #2563eb;
+  --dark: #172554;
+  --bg: #eef5ff;
+  --card: #ffffff;
+}
+
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
-body {
-    margin: 0;
-    padding: 20px;
-    background: #eef5ff;
-    font-family: Arial, sans-serif;
-    color: #172554;
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont,
+               "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--dark);
 }
 
-.container {
-    max-width: 500px;
-    margin: auto;
-}
-
-h1 {
-    text-align: center;
-    font-size: 30px;
-}
-
-.subtitle {
-    text-align: center;
-    color: #64748b;
-}
-
-.card {
-    background: white;
-    padding: 20px;
-    border-radius: 20px;
-    margin-top: 20px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-}
-
-label {
-    display: block;
-    font-weight: bold;
-    margin-bottom: 8px;
-}
-
-select {
-    width: 100%;
-    padding: 14px;
-    border-radius: 12px;
-    border: 1px solid #cbd5e1;
-    font-size: 16px;
-    margin-bottom: 15px;
-    background: white;
-}
-
-.question {
-    font-size: 48px;
-    text-align: center;
-    font-weight: bold;
-    margin: 30px 0;
-}
-
-.answers {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-}
-
-button {
-    padding: 16px;
-    font-size: 20px;
-    border-radius: 14px;
-    border: none;
-    cursor: pointer;
-    font-weight: bold;
-    touch-action: manipulation;
+button, select {
+  font: inherit;
+  touch-action: manipulation;
 }
 
 button:focus-visible,
-select:focus-visible,
-input:focus-visible {
-    outline: 3px solid #f59e0b;
-    outline-offset: 2px;
+select:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
 }
 
-.answer {
-    background: #dbeafe;
-    color: #1e40af;
-    min-height: 75px;
+.app {
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding:
+    max(8px, env(safe-area-inset-top))
+    max(12px, env(safe-area-inset-right))
+    max(8px, env(safe-area-inset-bottom))
+    max(12px, env(safe-area-inset-left));
 }
 
-.answer:disabled {
-    opacity: 1;
+.screen {
+  display: none;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: 520px;
+  margin: auto;
+  flex-direction: column;
 }
 
-.correct {
-    background: #86efac !important;
-    color: #14532d !important;
+.screen.active {
+  display: flex;
 }
 
-.wrong {
-    background: #fca5a5 !important;
-    color: #7f1d1d !important;
+h1 {
+  font-size: clamp(22px, 5vw, 30px);
+  text-align: center;
+  margin: 8px 0;
+}
+
+.subtitle {
+  text-align: center;
+  color: #64748b;
+  margin: 4px 0 16px;
+  font-size: 14px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 22px;
+  padding: clamp(12px, 3vw, 20px);
+  box-shadow: 0 5px 20px rgba(0,0,0,.06);
+}
+
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+  justify-content: center;
+}
+
+label {
+  font-weight: 700;
+  font-size: 14px;
+  display: block;
+  margin-bottom: 7px;
+}
+
+select {
+  width: 100%;
+  padding: 13px;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+  background: white;
+  color: #172554;
+  font-size: 16px;
+}
+
+button {
+  border: none;
+  border-radius: 14px;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .primary {
-    background: #2563eb;
-    color: white;
-    width: 100%;
-    margin-top: 15px;
+  background: var(--blue);
+  color: white;
+  padding: 15px;
+  width: 100%;
+  min-height: 50px;
 }
 
 .secondary {
-    background: #cbd5e1;
-    color: #172554;
-    width: 100%;
-    margin-top: 15px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  padding: 12px;
 }
 
-input {
-    width: 100%;
-    padding: 16px;
-    font-size: 30px;
-    text-align: center;
-    border-radius: 12px;
-    border: 2px solid #cbd5e1;
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 8px 2px;
+}
+
+.progress-track {
+  height: 8px;
+  background: #cbd5e1;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: #22c55e;
+  transition: width .25s;
+}
+
+.game-card {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.question {
+  font-size: clamp(38px, 11vw, 64px);
+  font-weight: 800;
+  text-align: center;
+  padding: clamp(8px, 3vh, 26px) 0;
+}
+
+.attempts {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.answers {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.answer {
+  background: #dbeafe;
+  color: #1e40af;
+  font-size: 25px;
+  min-height: clamp(52px, 10vh, 85px);
+}
+
+.answer:disabled {
+  opacity: .45;
 }
 
 .feedback {
-    text-align: center;
-    font-size: 20px;
-    font-weight: bold;
-    min-height: 50px;
-    margin-top: 20px;
+  min-height: 42px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.stats {
-    display: flex;
-    justify-content: space-around;
-    text-align: center;
-    gap: 8px;
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
 }
 
-.stat-number {
-    font-size: 26px;
-    font-weight: bold;
-    color: #2563eb;
+.key {
+  min-height: clamp(40px, 7vh, 62px);
+  background: #dbeafe;
+  color: #1e40af;
+  font-size: 22px;
 }
 
-.progress {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    font-weight: bold;
-    color: #2563eb;
+.key.delete {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.answer-display {
+  text-align: center;
+  font-size: 30px;
+  font-weight: 800;
+  background: #f1f5f9;
+  border-radius: 12px;
+  padding: 7px;
+  min-height: 48px;
 }
 
 .hidden {
-    display: none !important;
+  display: none !important;
 }
 
-#summary {
-    text-align: center;
+.result {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  flex: 1;
 }
 
-@media (max-width: 360px) {
-    body {
-        padding: 12px;
-    }
+.result-number {
+  font-size: 58px;
+  font-weight: 800;
+  color: var(--blue);
+}
 
-    .question {
-        font-size: 40px;
-    }
+.small {
+  font-size: 13px;
+  color: #64748b;
+  text-align: center;
+}
+
+@media (max-height: 650px) {
+  .question {
+    font-size: 36px;
+    padding: 4px;
+  }
+
+  .game-card {
+    padding: 10px;
+  }
+
+  .key {
+    min-height: 34px;
+  }
+
+  .answer {
+    min-height: 44px;
+  }
+
+  .feedback {
+    min-height: 30px;
+  }
 }
 
 @media (prefers-color-scheme: dark) {
-    body {
-        background: #0f172a;
-        color: #f8fafc;
-    }
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --dark: #f8fafc;
+  }
 
-    .card {
-        background: #1e293b;
-    }
+  .subtitle, .small, .attempts {
+    color: #cbd5e1;
+  }
 
-    .subtitle {
-        color: #cbd5e1;
-    }
-
-    select,
-    input {
-        background: #334155;
-        color: white;
-    }
+  select, .answer-display {
+    background: #334155;
+    color: white;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<main class="container">
+<main class="app">
 
-<h1>🎯 1×1 Abenteuer</h1>
+<!-- STARTSCREEN -->
 
-<p class="subtitle">
-    Trainiere das kleine Einmaleins!
-</p>
+<section id="startScreen" class="screen active">
 
-<section class="card">
+  <h1>🎯 1×1 Abenteuer</h1>
 
-    <label for="row">Einmaleins-Reihe</label>
+  <p class="subtitle">
+    Stelle dein Training zusammen!
+  </p>
 
-    <select id="row">
+  <div class="card settings">
 
-        <option value="all">Alle Reihen</option>
-        <option value="weak">Meine Fehler üben</option>
+    <div>
+      <label for="taskCount">Wie viele Aufgaben?</label>
 
+      <select id="taskCount">
+        <option value="10">10 Aufgaben</option>
+        <option value="20">20 Aufgaben</option>
+        <option value="30">30 Aufgaben</option>
+        <option value="40">40 Aufgaben</option>
+        <option value="50">50 Aufgaben</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="difficulty">Schwierigkeit</label>
+
+      <select id="difficulty">
+        <option value="easy">
+          🟢 Leicht – 4 Antworten
+        </option>
+        <option value="hard">
+          🔴 Schwer – Selbst eingeben
+        </option>
+      </select>
+    </div>
+
+    <div>
+      <label for="row">Welche Reihe?</label>
+
+      <select id="row">
+        <option value="all">Alle Reihen (1–10)</option>
         <option value="1">1er-Reihe</option>
         <option value="2">2er-Reihe</option>
         <option value="3">3er-Reihe</option>
@@ -236,688 +364,466 @@ input {
         <option value="8">8er-Reihe</option>
         <option value="9">9er-Reihe</option>
         <option value="10">10er-Reihe</option>
+      </select>
+    </div>
 
-    </select>
+    <button id="startButton" class="primary">
+      🚀 Training starten
+    </button>
 
-    <label for="difficulty">Schwierigkeit</label>
-
-    <select id="difficulty">
-
-        <option value="easy">
-            🟢 Leicht – 4 Antworten
-        </option>
-
-        <option value="hard">
-            🔴 Schwer – Selbst eingeben
-        </option>
-
-    </select>
+  </div>
 
 </section>
 
-<section class="card">
 
-    <div class="progress">
+<!-- GAME SCREEN -->
 
-        <span id="progress"></span>
+<section id="gameScreen" class="screen">
 
-        <span id="streak"></span>
+  <div class="game-header">
+    <span id="progressText"></span>
+    <span id="scoreText"></span>
+  </div>
 
+  <div class="progress-track">
+    <div id="progressFill" class="progress-fill"></div>
+  </div>
+
+  <div class="card game-card">
+
+    <div>
+      <div id="question" class="question"></div>
+
+      <div id="attempts" class="attempts"></div>
     </div>
 
-    <div id="question" class="question" aria-live="polite"></div>
+    <div id="easyArea" class="answers"></div>
 
-    <div id="answers" class="answers"></div>
+    <div id="hardArea" class="hidden">
 
-    <form id="inputArea" class="hidden">
+      <div id="answerDisplay" class="answer-display">
+        ?
+      </div>
 
-        <label for="answerInput">
-            Dein Ergebnis:
-        </label>
+      <div class="keypad" id="keypad"></div>
 
-        <input
-            id="answerInput"
-            type="number"
-            inputmode="numeric"
-            min="0"
-            max="100"
-            step="1"
-            required
-            autocomplete="off"
-            placeholder="?"
-        >
+      <button id="checkButton" class="primary">
+        Antwort prüfen ✓
+      </button>
 
-        <button type="submit" class="primary">
-            Antwort prüfen ✓
-        </button>
-
-    </form>
+    </div>
 
     <div id="feedback" class="feedback" aria-live="polite"></div>
 
-    <button
-        id="nextButton"
-        class="primary hidden"
-        type="button"
-    >
-        Nächste Aufgabe →
+    <button id="nextButton" class="primary hidden">
+      Weiter →
     </button>
 
-    <div id="summary" class="hidden">
+  </div>
 
-        <h2>🎉 Runde geschafft!</h2>
-
-        <p id="summaryText"></p>
-
-        <button
-            id="restartButton"
-            class="primary"
-            type="button"
-        >
-            Neue Runde starten
-        </button>
-
-    </div>
+  <button id="quitButton" class="secondary"
+          style="margin-top:8px">
+    Training beenden
+  </button>
 
 </section>
 
-<section class="card">
 
-    <div class="stats">
+<!-- RESULT SCREEN -->
 
-        <div>
-            <div id="correctCount" class="stat-number">0</div>
-            <small>Richtig</small>
-        </div>
+<section id="resultScreen" class="screen">
 
-        <div>
-            <div id="totalCount" class="stat-number">0</div>
-            <small>Versuche</small>
-        </div>
+  <div class="card result">
 
-        <div>
-            <div id="percentage" class="stat-number">0%</div>
-            <small>Trefferquote</small>
-        </div>
+    <h1>🏆 Geschafft!</h1>
 
-    </div>
+    <div id="resultNumber" class="result-number"></div>
+
+    <p id="resultText"></p>
+
+    <p id="resultDetails" class="small"></p>
+
+    <button id="restartButton" class="primary">
+      🔄 Neues Training
+    </button>
+
+  </div>
 
 </section>
-
-<button
-    id="resetButton"
-    class="secondary"
-    type="button"
->
-    Statistik zurücksetzen
-</button>
-
-<button
-    id="installButton"
-    class="secondary hidden"
-    type="button"
->
-    📲 App installieren
-</button>
 
 </main>
 
 <script>
-
-const STORAGE_KEY = "einmaleins_trainer_v1";
+"use strict";
 
 const $ = id => document.getElementById(id);
 
-let savedData;
+const STORAGE_KEY = "einmaleins_v2";
 
-try {
-    savedData = JSON.parse(
-        localStorage.getItem(STORAGE_KEY)
-    );
-} catch {
-    savedData = null;
-}
+let queue = [];
+let currentTask = null;
 
-if (
-    !savedData ||
-    !Number.isFinite(savedData.total) ||
-    !Number.isFinite(savedData.correct) ||
-    !Array.isArray(savedData.wrong)
-) {
-    savedData = {
-        correct: 0,
-        total: 0,
-        wrong: []
-    };
-}
+let targetCount = 10;
+let firstPassCompleted = 0;
+let solved = 0;
+let firstTryCorrect = 0;
+let attempts = 0;
+let answerValue = "";
+let phase = "main";
+let locked = false;
+let selectedDifficulty = "easy";
 
-let tasks = [];
-let currentIndex = 0;
-let roundScore = 0;
-let streak = 0;
-let answered = false;
+let retryQueue = [];
+let retryFailed = 0;
 
-function saveData() {
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
 
-    try {
-        localStorage.setItem(
-            STORAGE_KEY,
-            JSON.stringify(savedData)
-        );
-    } catch {
-        // Die App bleibt auch ohne lokalen Speicher nutzbar.
-    }
-
-}
-
-function updateStatistics() {
-
-    $("correctCount").textContent =
-        savedData.correct;
-
-    $("totalCount").textContent =
-        savedData.total;
-
-    const percentage = savedData.total > 0
-        ? Math.round(
-            savedData.correct / savedData.total * 100
-          )
-        : 0;
-
-    $("percentage").textContent =
-        percentage + "%";
-
+  $(id).classList.add("active");
 }
 
 function shuffle(array) {
-
-    for (let i = array.length - 1; i > 0; i--) {
-
-        const j = Math.floor(
-            Math.random() * (i + 1)
-        );
-
-        [array[i], array[j]] =
-            [array[j], array[i]];
-
-    }
-
-    return array;
-
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+  return array;
 }
 
 function startGame() {
+  targetCount = Number($("taskCount").value);
+  selectedDifficulty = $("difficulty").value;
 
-    const selectedRow = $("row").value;
+  const selectedRow = $("row").value;
 
-    let pool = [];
+  let pool = [];
 
-    if (selectedRow === "weak") {
-
-        pool = savedData.wrong.filter(task =>
-            Number.isInteger(task.a) &&
-            Number.isInteger(task.b) &&
-            task.a >= 1 &&
-            task.a <= 10 &&
-            task.b >= 1 &&
-            task.b <= 10
-        );
-
-        if (pool.length === 0) {
-
-            alert(
-                "Noch keine Fehler gespeichert. " +
-                "Wir üben zunächst alle Reihen."
-            );
-
-            $("row").value = "all";
-
-        }
-
+  for (let a = 1; a <= 10; a++) {
+    for (let b = 1; b <= 10; b++) {
+      if (selectedRow === "all" ||
+          a === Number(selectedRow)) {
+        pool.push({a, b, retried: false});
+      }
     }
+  }
 
-    if ($("row").value !== "weak") {
+  shuffle(pool);
 
-        for (let a = 1; a <= 10; a++) {
+  // Bei einzelnen Reihen können Aufgaben wiederholt vorkommen,
+  // wenn mehr als zehn Aufgaben gewählt werden.
+  queue = Array.from(
+    {length: targetCount},
+    (_, i) => ({...pool[i % pool.length]})
+  );
 
-            for (let b = 1; b <= 10; b++) {
+  firstPassCompleted = 0;
+  solved = 0;
+  firstTryCorrect = 0;
+  retryFailed = 0;
+  retryQueue = [];
+  phase = "main";
 
-                if (
-                    $("row").value === "all" ||
-                    a === Number($("row").value)
-                ) {
-
-                    pool.push({ a, b });
-
-                }
-
-            }
-
-        }
-
-    }
-
-    shuffle(pool);
-
-    tasks = Array.from(
-        { length: 10 },
-        (_, i) => pool[i % pool.length]
-    );
-
-    currentIndex = 0;
-    roundScore = 0;
-    streak = 0;
-
-    $("summary").classList.add("hidden");
-
-    showQuestion();
-
+  showScreen("gameScreen");
+  nextTask();
 }
 
-function generateAnswers(correctAnswer) {
-
-    const answers = new Set([correctAnswer]);
-
-    const candidates = [];
-
-    for (let a = 1; a <= 10; a++) {
-
-        for (let b = 1; b <= 10; b++) {
-
-            const result = a * b;
-
-            if (result !== correctAnswer) {
-                candidates.push(result);
-            }
-
-        }
-
-    }
-
-    const nearby = [...new Set(candidates)]
-        .sort(
-            (a, b) =>
-                Math.abs(a - correctAnswer) -
-                Math.abs(b - correctAnswer)
-        )
-        .slice(0, 20);
-
-    while (answers.size < 4 && nearby.length > 0) {
-
-        const index = Math.floor(
-            Math.random() * nearby.length
-        );
-
-        answers.add(
-            nearby.splice(index, 1)[0]
-        );
-
-    }
-
-    return shuffle([...answers]);
-
-}
-
-function showQuestion() {
-
-    answered = false;
-
-    const task = tasks[currentIndex];
-
-    const correctAnswer = task.a * task.b;
-
-    $("progress").textContent =
-        `Aufgabe ${currentIndex + 1}/10`;
-
-    $("streak").textContent =
-        `🔥 Serie: ${streak}`;
-
-    $("question").textContent =
-        `${task.a} × ${task.b} = ?`;
-
-    $("feedback").textContent = "";
-
-    $("nextButton").classList.add("hidden");
-
-    $("answers").replaceChildren();
-
-    $("inputArea").classList.add("hidden");
-
-    if ($("difficulty").value === "easy") {
-
-        const answers =
-            generateAnswers(correctAnswer);
-
-        answers.forEach(number => {
-
-            const button =
-                document.createElement("button");
-
-            button.type = "button";
-            button.className = "answer";
-            button.textContent = number;
-
-            button.addEventListener(
-                "click",
-                () => checkAnswer(number, button)
-            );
-
-            $("answers").appendChild(button);
-
-        });
-
+function nextTask() {
+  if (queue.length === 0) {
+    if (phase === "main" && retryQueue.length > 0) {
+      phase = "retry";
+      queue = shuffle(retryQueue);
+      retryQueue = [];
     } else {
-
-        $("inputArea").classList.remove("hidden");
-
-        $("answerInput").value = "";
-        $("answerInput").disabled = false;
-
-        $("inputArea")
-            .querySelector("button")
-            .disabled = false;
-
+      finishGame();
+      return;
     }
+  }
 
+  currentTask = queue.shift();
+  attempts = 0;
+  answerValue = "";
+  locked = false;
+
+  $("nextButton").classList.add("hidden");
+  $("feedback").textContent = "";
+
+  renderQuestion();
 }
 
-function checkAnswer(value, selectedButton = null) {
+function renderQuestion() {
+  const {a, b} = currentTask;
 
-    if (answered) return;
+  $("question").textContent = `${a} × ${b} = ?`;
+  $("attempts").textContent = "❤️ ❤️ ❤️";
 
-    answered = true;
+  const progress = Math.min(
+    100,
+    Math.round(firstPassCompleted / targetCount * 100)
+  );
 
-    const task = tasks[currentIndex];
+  $("progressFill").style.width = progress + "%";
 
-    const correctAnswer = task.a * task.b;
+  $("progressText").textContent =
+    phase === "retry"
+      ? "🔁 Wiederholung"
+      : `Aufgabe ${firstPassCompleted + 1}/${targetCount}`;
 
-    const isCorrect = value === correctAnswer;
+  $("scoreText").textContent =
+    `⭐ ${solved} gelöst`;
 
-    savedData.total++;
+  $("easyArea").classList.add("hidden");
+  $("hardArea").classList.add("hidden");
 
-    if (isCorrect) {
+  if (selectedDifficulty === "easy") {
+    renderEasy();
+  } else {
+    renderHard();
+  }
+}
 
-        savedData.correct++;
+function createOptions(correct) {
+  const values = new Set([correct]);
 
-        roundScore++;
+  const candidates = [];
 
-        streak++;
+  for (let a = 1; a <= 10; a++) {
+    for (let b = 1; b <= 10; b++) {
+      const value = a * b;
+      if (value !== correct) candidates.push(value);
+    }
+  }
 
-        $("feedback").textContent =
-            "✅ Super! Richtig gerechnet!";
+  const nearby = [...new Set(candidates)]
+    .sort((a, b) =>
+      Math.abs(a - correct) - Math.abs(b - correct)
+    )
+    .slice(0, 20);
 
-        savedData.wrong = savedData.wrong.filter(
-            item =>
-                item.a !== task.a ||
-                item.b !== task.b
-        );
+  while (values.size < 4 && nearby.length > 0) {
+    const index = Math.floor(Math.random() * nearby.length);
+    values.add(nearby.splice(index, 1)[0]);
+  }
 
-    } else {
+  return shuffle([...values]);
+}
 
-        streak = 0;
+function renderEasy() {
+  $("easyArea").classList.remove("hidden");
+  $("easyArea").replaceChildren();
 
-        $("feedback").textContent =
-            `💡 Nicht ganz! ` +
-            `${task.a} × ${task.b} = ${correctAnswer}`;
+  const correct = currentTask.a * currentTask.b;
 
-        const alreadyStored =
-            savedData.wrong.some(
-                item =>
-                    item.a === task.a &&
-                    item.b === task.b
-            );
+  createOptions(correct).forEach(value => {
+    const button = document.createElement("button");
+    button.className = "answer";
+    button.textContent = value;
 
-        if (!alreadyStored) {
+    button.addEventListener("click", () => {
+      checkAnswer(value, button);
+    });
 
-            savedData.wrong.push({
-                a: task.a,
-                b: task.b
-            });
+    $("easyArea").appendChild(button);
+  });
+}
 
-        }
+function renderHard() {
+  $("hardArea").classList.remove("hidden");
+  $("answerDisplay").textContent = "?";
 
+  const keypad = $("keypad");
+  keypad.replaceChildren();
+
+  const keys = [
+    "1", "2", "3",
+    "4", "5", "6",
+    "7", "8", "9",
+    "⌫", "0", "C"
+  ];
+
+  keys.forEach(key => {
+    const button = document.createElement("button");
+    button.className = "key";
+    button.textContent = key;
+
+    if (key === "⌫" || key === "C") {
+      button.classList.add("delete");
     }
 
-    document
-        .querySelectorAll("#answers button")
-        .forEach(button => {
+    button.addEventListener("click", () => {
+      if (locked) return;
 
-            button.disabled = true;
+      if (key === "⌫") {
+        answerValue = answerValue.slice(0, -1);
+      } else if (key === "C") {
+        answerValue = "";
+      } else if (answerValue.length < 3) {
+        answerValue += key;
+      }
 
-            if (
-                Number(button.textContent) ===
-                correctAnswer
-            ) {
-                button.classList.add("correct");
-            }
+      $("answerDisplay").textContent =
+        answerValue || "?";
+    });
 
-        });
+    keypad.appendChild(button);
+  });
+}
 
-    if (selectedButton && !isCorrect) {
+function checkAnswer(value, button = null) {
+  if (locked) return;
 
-        selectedButton.classList.add("wrong");
+  const correct = currentTask.a * currentTask.b;
 
+  if (value === correct) {
+    locked = true;
+
+    solved++;
+
+    if (phase === "main" && attempts === 0) {
+      firstTryCorrect++;
     }
 
-    $("answerInput").disabled = true;
+    $("feedback").textContent =
+      "✅ Richtig! Super gemacht!";
 
-    $("inputArea")
-        .querySelector("button")
-        .disabled = true;
+    if (phase === "main") {
+      firstPassCompleted++;
+    }
 
-    $("streak").textContent =
-        `🔥 Serie: ${streak}`;
-
-    $("nextButton").textContent =
-        currentIndex === 9
-            ? "Ergebnis ansehen →"
-            : "Nächste Aufgabe →";
+    disableAnswers();
 
     $("nextButton").classList.remove("hidden");
+    updateProgress();
+    return;
+  }
 
-    saveData();
+  attempts++;
 
-    updateStatistics();
+  $("attempts").textContent =
+    "❤️ ".repeat(3 - attempts) +
+    "🩶 ".repeat(attempts);
 
+  if (button) {
+    button.disabled = true;
+  }
+
+  if (attempts < 3) {
+    $("feedback").textContent =
+      `❌ Noch nicht richtig. Versuch ${attempts + 1} von 3!`;
+
+    answerValue = "";
+    $("answerDisplay").textContent = "?";
+    return;
+  }
+
+  locked = true;
+
+  $("feedback").textContent =
+    `💡 Die Lösung ist ${correct}.`;
+
+  if (phase === "main") {
+    firstPassCompleted++;
+
+    // Aufgabe für später vormerken.
+    retryQueue.push({...currentTask, retried: true});
+  } else {
+    // Auch beim Wiederholen nicht gelöst.
+    retryFailed++;
+  }
+
+  disableAnswers();
+
+  $("nextButton").classList.remove("hidden");
+  updateProgress();
 }
 
-$("inputArea").addEventListener(
-    "submit",
-    event => {
+function disableAnswers() {
+  $("easyArea")
+    .querySelectorAll("button")
+    .forEach(button => button.disabled = true);
 
-        event.preventDefault();
+  $("keypad")
+    .querySelectorAll("button")
+    .forEach(button => button.disabled = true);
 
-        if (answered) return;
+  $("checkButton").disabled = true;
+}
 
-        const rawValue =
-            $("answerInput").value.trim();
+function updateProgress() {
+  $("scoreText").textContent = `⭐ ${solved} gelöst`;
 
-        const value = Number(rawValue);
+  $("progressFill").style.width =
+    Math.min(100, firstPassCompleted / targetCount * 100) + "%";
+}
 
-        if (
-            rawValue === "" ||
-            !Number.isInteger(value) ||
-            value < 0 ||
-            value > 100
-        ) {
+$("checkButton").addEventListener("click", () => {
+  if (locked || answerValue === "") return;
 
-            $("feedback").textContent =
-                "Bitte eine ganze Zahl zwischen " +
-                "0 und 100 eingeben.";
+  checkAnswer(Number(answerValue));
+});
 
-            return;
-
-        }
-
-        checkAnswer(value);
-
-    }
-);
-
-$("nextButton").addEventListener(
-    "click",
-    () => {
-
-        if (!answered) return;
-
-        currentIndex++;
-
-        if (currentIndex >= 10) {
-
-            finishGame();
-
-        } else {
-
-            showQuestion();
-
-        }
-
-    }
-);
+$("nextButton").addEventListener("click", () => {
+  $("checkButton").disabled = false;
+  nextTask();
+});
 
 function finishGame() {
+  showScreen("resultScreen");
 
-    $("question").textContent =
-        `${roundScore}/10`;
+  $("resultNumber").textContent =
+    `${firstTryCorrect}/${targetCount}`;
 
-    $("progress").textContent =
-        "Geschafft!";
+  $("resultText").textContent =
+    "Aufgaben direkt beim ersten Versuch richtig";
 
-    $("answers").replaceChildren();
+  $("resultDetails").textContent =
+    `${solved} Aufgaben insgesamt gelöst. ` +
+    `${retryFailed} Wiederholungen noch nicht geschafft.`;
 
-    $("inputArea").classList.add("hidden");
-
-    $("nextButton").classList.add("hidden");
-
-    $("feedback").textContent = "";
-
-    if (roundScore === 10) {
-
-        $("summaryText").textContent =
-            "🏆 Perfekt! Alle Aufgaben richtig!";
-
-    } else {
-
-        $("summaryText").textContent =
-            `Du hast ${roundScore} von 10 ` +
-            `Aufgaben richtig beantwortet. ` +
-            `Weiter so!`;
-
-    }
-
-    $("summary").classList.remove("hidden");
-
+  saveStatistics();
 }
 
-$("restartButton").addEventListener(
-    "click",
-    startGame
-);
+function saveStatistics() {
+  const result = {
+    date: new Date().toISOString(),
+    tasks: targetCount,
+    firstTryCorrect,
+    solved,
+    retryFailed,
+    difficulty: selectedDifficulty
+  };
 
-$("row").addEventListener(
-    "change",
-    startGame
-);
-
-$("difficulty").addEventListener(
-    "change",
-    startGame
-);
-
-$("resetButton").addEventListener(
-    "click",
-    () => {
-
-        const confirmed = confirm(
-            "Möchtest du die gesamte Statistik " +
-            "und alle gespeicherten Fehler löschen?"
-        );
-
-        if (!confirmed) return;
-
-        savedData = {
-            correct: 0,
-            total: 0,
-            wrong: []
-        };
-
-        saveData();
-
-        updateStatistics();
-
-        startGame();
-
-    }
-);
-
-// PWA-Installation
-
-let deferredInstallPrompt = null;
-
-window.addEventListener(
-    "beforeinstallprompt",
-    event => {
-
-        event.preventDefault();
-
-        deferredInstallPrompt = event;
-
-        $("installButton")
-            .classList.remove("hidden");
-
-    }
-);
-
-$("installButton").addEventListener(
-    "click",
-    async () => {
-
-        if (!deferredInstallPrompt) return;
-
-        deferredInstallPrompt.prompt();
-
-        await deferredInstallPrompt.userChoice;
-
-        deferredInstallPrompt = null;
-
-        $("installButton")
-            .classList.add("hidden");
-
-    }
-);
-
-// Service Worker
-
-if (
-    "serviceWorker" in navigator &&
-    (
-        location.protocol === "https:" ||
-        location.hostname === "localhost"
-    )
-) {
-
-    window.addEventListener(
-        "load",
-        () => {
-
-            navigator.serviceWorker
-                .register("./sw.js")
-                .catch(error => {
-                    console.warn(
-                        "Service Worker:",
-                        error
-                    );
-                });
-
-        }
+  try {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(result)
     );
-
+  } catch {
+    // Speicherung optional.
+  }
 }
 
-updateStatistics();
+$("startButton").addEventListener("click", startGame);
 
-startGame();
+$("restartButton").addEventListener("click", () => {
+  showScreen("startScreen");
+});
 
+$("quitButton").addEventListener("click", () => {
+  if (confirm("Training wirklich beenden?")) {
+    showScreen("startScreen");
+  }
+});
+
+if ("serviceWorker" in navigator &&
+    (location.protocol === "https:" ||
+     location.hostname === "localhost")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .catch(console.warn);
+  });
+}
 </script>
 
 </body>
