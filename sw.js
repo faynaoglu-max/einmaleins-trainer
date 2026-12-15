@@ -1,4 +1,4 @@
-const CACHE_NAME = "rechen-abenteuer-v4";
+const CACHE_NAME = "rechen-abenteuer-v5";
 
 const APP_FILES = [
     "./",
