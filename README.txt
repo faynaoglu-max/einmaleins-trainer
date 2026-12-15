@@ -1,9 +1,12 @@
-RECHEN-ABENTEUER V5 - PROFILE UND LERNFORTSCHRITT
+RECHEN-ABENTEUER V6.1
 
-Auf GitHub Pages: alle Dateien im Hauptverzeichnis ersetzen.
-Startseite: Profil auswählen oder neuen Namen eingeben und + Profil anlegen.
-Nach dem Training: Vergleich mit der letzten Runde desselben Profils, derselben Rechenart, Reihe, Schwierigkeit und Aufgabenanzahl.
-Kennzahl: Anteil der Aufgaben, die im ersten Versuch richtig waren.
-Pro Profil werden bis zu 150 abgeschlossene Trainings lokal gespeichert.
-Keine Cloud-Synchronisierung. Browserdaten-Löschung entfernt Profile und Historie.
-Bei einer Aktualisierung in Safari gegebenenfalls Seite neu öffnen.
+Korrektur Division mit Rest:
+- Antwortdarstellung einheitlich als „x R y“.
+- Antwortoptionen werden intern eindeutig über Quotient:Rest verwaltet.
+- Die richtige Lösung kann deshalb nicht mehr doppelt erscheinen.
+- Es werden genau vier Antwortoptionen ausgegeben.
+
+Weitere Funktionen: persistente Profile über IndexedDB und localStorage, Herz-Anzeige für drei Versuche, Trainingsvergleich, sieben Übungsarten.
+
+VEROEFFENTLICHUNG
+Alle fünf Dateien im Hauptverzeichnis des GitHub-Pages-Repositories ersetzen und committen. Die Cache-Version wurde auf v6-1 erhöht.
