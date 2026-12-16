@@ -1,15 +1,10 @@
-RECHEN-ABENTEUER 8.2 - LERNSTATISTIK
+RECHEN-ABENTEUER V8.3 - MOTIVIERENDE AUFGABENAUSWAHL
 
-Neu: Nach Anmeldung erscheint auf dem Startbildschirm „Meine Lernstatistik“.
-Zeigt Trainingsanzahl, durchschnittliche Erstversuchsquote, Bestwert,
-Verlauf der letzten 12 Trainings und die letzten 15 Trainings als Liste.
-Filter nach Rechenart. Statistiken stammen aus Cloud Firestore, nur
-aus dem Bereich users/{uid}/trainings des angemeldeten Benutzers.
+Bei Multiplikation und Division mit Auswahl Alle Reihen: 1er-, 2er- und 10er-Reihe haben jeweils Gewicht 1, die Reihen 3 bis 9 jeweils Gewicht 2.
+Das bedeutet ungefähr halb so viele Aufgaben pro einfacher Reihe wie pro anderer Reihe.
+Nach dem ersten falschen Versuch in einer regulären Aufgabe werden die nächsten zwei Aufgaben durch leichtere 1er-, 2er- oder 10er-Aufgaben ersetzt. Die aktuelle Aufgabe darf weiterhin dreimal versucht werden.
+Leichte Zusatzaufgaben lösen selbst keine weitere Erleichterungsserie aus.
+Der Ersatz gilt nur in der regulären Runde und bei „Alle Reihen“ für Multiplikation, Division und deren Mischung. Bei einer gezielt ausgewählten Reihe bleibt diese Auswahl erhalten. Division mit Rest, Addition und Subtraktion bleiben unverändert.
+Die gewählte Anzahl Aufgaben bleibt unverändert, weil leichtere Aufgaben die nächsten Aufgaben ersetzen.
 
-Die Grafik vergleicht Erstversuchsquoten. Bei verschiedenen
-Aufgabenanzahlen, Reihen oder Schwierigkeitsgraden ist die
-Vergleichbarkeit eingeschränkt. Es werden maximal 500 zuletzt
-gespeicherte Trainings geladen. Für Cloud-Statistiken ist Internet nötig.
-
-Installation: Alle sechs Dateien in das GitHub-Pages-Repository hochladen
-und bisherige Dateien ersetzen. Cache-Version v8-2.
+Alle sechs Dateien im GitHub-Repository ersetzen, Commit changes, Safari neu starten. Service-Worker-Version v8-3.
