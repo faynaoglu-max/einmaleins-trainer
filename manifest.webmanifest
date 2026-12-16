@@ -1,7 +1,6 @@
 {
   "name": "Rechen-Abenteuer",
   "short_name": "Rechnen",
-  "description": "Rechnen üben mit Profilen und Lernfortschritt",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

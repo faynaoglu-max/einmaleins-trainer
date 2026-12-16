@@ -1,12 +1,13 @@
-RECHEN-ABENTEUER V6.1
+RECHEN-ABENTEUER V8 MIT FIREBASE
 
-Korrektur Division mit Rest:
-- Antwortdarstellung einheitlich als „x R y“.
-- Antwortoptionen werden intern eindeutig über Quotient:Rest verwaltet.
-- Die richtige Lösung kann deshalb nicht mehr doppelt erscheinen.
-- Es werden genau vier Antwortoptionen ausgegeben.
+1. Alle sechs Dateien in das GitHub-Pages-Repository (Hauptverzeichnis) hochladen.
+2. Firebase Authentication: E-Mail/Passwort aktivieren.
+3. Firestore Rules: nur request.auth.uid == userId unter users/{userId}/trainings erlauben.
+4. In Safari öffnen und Konto erstellen oder anmelden.
+5. Training abschließen: Ergebnis wird in Firestore unter users/{uid}/trainings geschrieben.
+6. Offline: bei bestehender Anmeldung lokal vorgemerkt und beim nächsten Online-Start synchronisiert.
 
-Weitere Funktionen: persistente Profile über IndexedDB und localStorage, Herz-Anzeige für drei Versuche, Trainingsvergleich, sieben Übungsarten.
-
-VEROEFFENTLICHUNG
-Alle fünf Dateien im Hauptverzeichnis des GitHub-Pages-Repositories ersetzen und committen. Die Cache-Version wurde auf v6-1 erhöht.
+ACHTUNG: Die App lädt Firebase-SDK-Module über gstatic.com. Erstmalige Nutzung braucht Internet.
+Die lokale Offline-Vormerkung ist keine Garantie bei Löschen der Browserdaten oder Geräteverlust.
+Die alte V7-Trainingshistorie wird nicht automatisch in die Cloud migriert.
+Für echte Kinderkonten: Datenschutz, Einwilligung und altersgerechte Authentifizierung prüfen.
