@@ -1,13 +1,15 @@
-RECHEN-ABENTEUER V8 MIT FIREBASE
+RECHEN-ABENTEUER 8.1 - FIREBASE
 
-1. Alle sechs Dateien in das GitHub-Pages-Repository (Hauptverzeichnis) hochladen.
-2. Firebase Authentication: E-Mail/Passwort aktivieren.
-3. Firestore Rules: nur request.auth.uid == userId unter users/{userId}/trainings erlauben.
-4. In Safari öffnen und Konto erstellen oder anmelden.
-5. Training abschließen: Ergebnis wird in Firestore unter users/{uid}/trainings geschrieben.
-6. Offline: bei bestehender Anmeldung lokal vorgemerkt und beim nächsten Online-Start synchronisiert.
+Alle sechs Dateien in das Hauptverzeichnis des GitHub-Pages-Repositories hochladen und bestehende Dateien ersetzen.
 
-ACHTUNG: Die App lädt Firebase-SDK-Module über gstatic.com. Erstmalige Nutzung braucht Internet.
-Die lokale Offline-Vormerkung ist keine Garantie bei Löschen der Browserdaten oder Geräteverlust.
-Die alte V7-Trainingshistorie wird nicht automatisch in die Cloud migriert.
-Für echte Kinderkonten: Datenschutz, Einwilligung und altersgerechte Authentifizierung prüfen.
+Neu: Cloud-Speicherstatus auf dem Ergebnisbildschirm, konkrete Fehlercodes, Versionsnummer auf Startbildschirm. Firebase-Speicherung nach Trainingsabschluss. Offline-Ergebnisse werden lokal vorgemerkt und bei Verbindung erneut versucht.
+
+Funktionen: Multiplikation, Division, Division mit Rest, Addition, Subtraktion, zwei gemischte Modi; 10/20/30/40/50 Aufgaben; vier Antwortoptionen oder eigenes Zahlenfeld; drei Herz-Versuche; Wiederholung falsch beantworteter Aufgaben.
+
+Firebase: Authentication E-Mail/Passwort, Firestore users/{uid}/trainings/{sessionId}; Firestore Rules müssen pro UID Zugriff begrenzen.
+
+Test: Anmelden, 10 Aufgaben abschließen, Cloud-Status prüfen, Firestore-Konsole > (default) > users > UID > trainings.
+
+Hinweis: Eine Unterkollektion kann existieren, obwohl das Eltern-Dokument users/{uid} nicht explizit angelegt wurde.
+
+Cloud-Funktionen brauchen bei erstmaligem Laden eine Internetverbindung. Bei Löschung von Website-Daten können noch nicht synchronisierte Ergebnisse verloren gehen.
